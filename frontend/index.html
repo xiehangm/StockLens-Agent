@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stock Analysis Agent</title>
+    <link rel="stylesheet" href="./styles.css?v=20260522b" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>Stock Analysis Agent</h1>
+          <p id="providerText">加载中</p>
+        </div>
+        <div class="top-actions">
+          <nav class="view-tabs" aria-label="视图">
+            <button id="marketTab" class="view-tab active" type="button">行情搜索</button>
+            <button id="chatTab" class="view-tab" type="button">行情分析</button>
+          </nav>
+          <button id="refreshDashboard" class="ghost-button" type="button">刷新</button>
+        </div>
+      </header>
+
+      <section id="marketView" class="view-page active">
+        <div class="market-layout">
+          <section class="panel search-panel">
+            <form id="marketSearchForm" class="search-form">
+              <label for="symbolInput">股票代码</label>
+              <div class="search-row">
+                <input id="symbolInput" value="AAPL" autocomplete="off" />
+                <button id="quoteButton" type="submit">搜索</button>
+              </div>
+            </form>
+            <p id="marketNotice" class="notice"></p>
+          </section>
+
+          <section class="panel quote-panel">
+            <div class="section-heading">
+              <div>
+                <h2 id="quoteSymbol">当前搜索</h2>
+                <span id="quoteTime">暂无数据</span>
+              </div>
+              <button id="analyzeCurrentButton" class="ghost-button small" type="button">分析此股票</button>
+            </div>
+            <div class="quote-grid">
+              <div>
+                <span>最新价</span>
+                <strong id="priceValue">-</strong>
+              </div>
+              <div>
+                <span>涨跌幅</span>
+                <strong id="changeValue">-</strong>
+              </div>
+              <div>
+                <span>成交量</span>
+                <strong id="volumeValue">-</strong>
+              </div>
+              <div>
+                <span>前收盘</span>
+                <strong id="previousCloseValue">-</strong>
+              </div>
+            </div>
+            <svg id="priceChart" viewBox="0 0 640 240" role="img" aria-label="价格走势"></svg>
+          </section>
+
+          <aside class="panel history-panel">
+            <div class="section-heading">
+              <h2>搜索历史</h2>
+              <span id="searchHistoryCount">0</span>
+            </div>
+            <div id="searchHistoryList" class="history-list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="chatView" class="view-page">
+        <div class="chat-layout">
+          <aside class="panel conversation-panel">
+            <div class="section-heading">
+              <h2>分析历史</h2>
+              <button id="newConversationButton" class="ghost-button small" type="button">新分析</button>
+            </div>
+            <div id="conversationList" class="history-list"></div>
+          </aside>
+
+          <section class="panel chat-panel">
+            <div class="chat-header">
+              <div>
+                <h2 id="conversationTitle">新分析</h2>
+                <span id="conversationMeta">未保存</span>
+              </div>
+              <label class="compact-symbol">
+                <span>股票代码</span>
+                <input id="chatSymbolInput" value="AAPL" autocomplete="off" />
+              </label>
+            </div>
+
+            <div id="chatLog" class="chat-log" aria-live="polite"></div>
+
+            <form id="chatForm" class="composer">
+              <textarea id="messageInput" rows="3" placeholder="输入行情分析问题"></textarea>
+              <button id="sendButton" type="submit">分析</button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js?v=20260522b"></script>
+  </body>
+</html>
