@@ -58,7 +58,7 @@ def get_settings() -> Settings:
     _load_dotenv()
     return Settings(
         app_env=os.getenv("APP_ENV", "development"),
-        app_name=os.getenv("APP_NAME", "Stock Analysis Agent"),
+        app_name=os.getenv("APP_NAME", "StockLens Agent"),
         database_url=os.getenv("DATABASE_URL", "sqlite:///./data/stock_agent.db"),
         redis_url=os.getenv("REDIS_URL", "redis://localhost:6379/0"),
         llm_provider=os.getenv("LLM_PROVIDER", "aliyun"),
@@ -76,4 +76,3 @@ def get_settings() -> Settings:
         ),
         sse_heartbeat_seconds=_get_int("SSE_HEARTBEAT_SECONDS", 15),
     )
-

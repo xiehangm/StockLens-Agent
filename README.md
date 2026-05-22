@@ -1,4 +1,4 @@
-# Stock Analysis Agent
+# StockLens Agent
 
 Dockerized stock analysis Agent MVP with:
 
@@ -33,3 +33,7 @@ python -m http.server 5173 --directory frontend
 ## Configuration
 
 Copy `.env.example` to `.env` and fill in the API keys. Keep `.env` private.
+
+## Project Overview
+
+See [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md) for a short introduction.
